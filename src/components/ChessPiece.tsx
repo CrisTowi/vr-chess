@@ -72,8 +72,8 @@ export function ChessPiece({
     }
   });
 
-  // Material colors
-  const baseColor = color === 'w' ? '#f5f5f0' : '#2d2d2d';
+  // Material colors - distinct white and black
+  const baseColor = color === 'w' ? '#ffffff' : '#111111';
   const emissiveColor = isSelected
     ? '#4ade80'
     : hovered
@@ -108,8 +108,8 @@ export function ChessPiece({
           color={baseColor}
           emissive={emissiveColor}
           emissiveIntensity={emissiveIntensity}
-          metalness={0.1}
-          roughness={0.5}
+          metalness={color === 'w' ? 0.1 : 0.3}
+          roughness={color === 'w' ? 0.3 : 0.7}
         />
       </mesh>
     </group>

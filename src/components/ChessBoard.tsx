@@ -52,12 +52,12 @@ export function ChessBoard({
       {/* Board base */}
       <mesh position={[0, -0.1, 0]} receiveShadow>
         <boxGeometry args={[9, 0.2, 9]} />
-        <meshStandardMaterial color="#5c3d2e" />
+        <meshStandardMaterial color="#5a3d2b" />
       </mesh>
 
-      {/* Board frame */}
-      <mesh position={[0, 0, 0]} receiveShadow>
-        <boxGeometry args={[8.4, 0.05, 8.4]} />
+      {/* Board frame - slightly raised to frame the squares */}
+      <mesh position={[0, -0.02, 0]} receiveShadow>
+        <boxGeometry args={[8.2, 0.04, 8.2]} />
         <meshStandardMaterial color="#3d2817" />
       </mesh>
 
@@ -67,12 +67,12 @@ export function ChessBoard({
         const isSelected = selectedSquare === square;
         const isLastMove = lastMoveSquares.has(square);
 
-        let color = isLight ? '#e8d4b8' : '#b58863';
+        let color = isLight ? '#ffffff' : '#222222'; // White and black squares
         
         if (isSelected) {
-          color = '#90EE90'; // Light green for selected
+          color = '#4ade80'; // Green for selected
         } else if (isLastMove) {
-          color = isLight ? '#f7ec8f' : '#d4c456'; // Yellow tint for last move
+          color = isLight ? '#bef264' : '#65a30d'; // Green tint for last move
         }
 
         return (
